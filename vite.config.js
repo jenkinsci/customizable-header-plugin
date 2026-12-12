@@ -1,11 +1,11 @@
 import { defineConfig } from "vite";
-import eslint from 'vite-plugin-eslint';
+import eslint from "vite-plugin-eslint2";
 
 export default defineConfig({
   base: "./",
   build: {
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: "src/main/js/index.js",
       },
@@ -17,10 +17,11 @@ export default defineConfig({
   },
   plugins: [
     eslint({
-      cache: false,
+      build: true,
       fix: true,
-      include: ['src/main/js/**/*.js'],
-      exclude: ['node_modules', 'target'],
+      include: ["src/main/js/**/*.js"],
+      cache: false,
+      exclude: ["node_modules", "target"],
     }),
   ],
 });

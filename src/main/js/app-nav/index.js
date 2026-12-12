@@ -15,7 +15,7 @@ function createElementFromHtml(html) {
 }
 
 function menuItem(options) {
-  let item = null;
+  let item;
   if (options.type === "separator") {
     if (options.title) {
       item = createElementFromHtml(`
