@@ -21,5 +21,4 @@
     </div>
   </header>
   <script src="${resURL}/jsbundles/header.js" type="text/javascript" />
-  <ch:systemMessages/>
 </j:jelly>

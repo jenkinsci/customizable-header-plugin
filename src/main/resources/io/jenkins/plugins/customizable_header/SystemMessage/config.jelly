@@ -41,6 +41,9 @@
     </f:entry>
     <f:invisibleEntry>
       <f:textbox field="uid"/>
+      <j:if test="${instance.created != null}">
+        <f:textbox field="created"/>
+      </j:if>
     </f:invisibleEntry>
   </div>
   <st:adjunct includes="io.jenkins.plugins.flatpickr"/>

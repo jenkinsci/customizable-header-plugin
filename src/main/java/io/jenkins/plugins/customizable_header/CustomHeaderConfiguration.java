@@ -83,6 +83,15 @@ public class CustomHeaderConfiguration extends GlobalConfiguration {
 
   public CustomHeaderConfiguration() {
     load();
+    // persist values that were initialized when loading data written by an older plugin version
+    // (e.g. the creation time of system messages), otherwise they would be reset on each restart
+    boolean needsSave;
+    synchronized (systemMessages) {
+      needsSave = systemMessages.stream().anyMatch(SystemMessage::isNeedsSave);
+    }
+    if (needsSave) {
+      save();
+    }
   }
 
   @NonNull

@@ -1,0 +1,12 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<io.jenkins.plugins.customizable__header.CustomHeaderConfiguration plugin="customizable-header">
+  <systemMessages>
+    <io.jenkins.plugins.customizable__header.SystemMessage>
+      <message>Old message</message>
+      <level>info</level>
+      <uid>4d5c2b1a-0000-0000-0000-000000000001</uid>
+      <includeSymbol>false</includeSymbol>
+      <dismissible>true</dismissible>
+    </io.jenkins.plugins.customizable__header.SystemMessage>
+  </systemMessages>
+</io.jenkins.plugins.customizable__header.CustomHeaderConfiguration>
