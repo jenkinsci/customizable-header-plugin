@@ -1,0 +1,26 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+  <!-- Rendered by Jenkins for primary actions in the header. 'action' refers to the SystemMessagesAction -->
+  <l:hasPermission it="${app}" permission="${app.READ}">
+    <button type="button" id="ch-system-messages-button"
+            class="jenkins-button jenkins-button--tertiary ${action.visible ? '' : 'jenkins-hidden'}"
+            tooltip="${%System Messages}"
+            data-type="header-action"
+            data-title="${%System Messages}"
+            data-show-dismissed="${%Show dismissed messages}"
+            data-hide-dismissed="${%Hide dismissed messages}"
+            data-no-messages="${%There are no active system messages.}"
+            data-dismiss="${%Dismiss message}"
+            data-anonymous="${h.isAnonymous()}">
+      <l:icon src="${action.iconFileName}"/>
+      <span class="jenkins-visually-hidden" data-type="action-label">${action.displayName}</span>
+      <span class="jenkins-badge jenkins-!-${action.severity}-color ch-system-messages-badge"/>
+    </button>
+    <template id="ch-system-messages-symbols">
+      <span data-level="danger"><l:icon src="symbol-alert-circle-outline plugin-ionicons-api"/></span>
+      <span data-level="warning"><l:icon src="symbol-warning-outline plugin-ionicons-api"/></span>
+      <span data-level="info"><l:icon src="symbol-information-circle-outline plugin-ionicons-api"/></span>
+      <span data-level="dismiss"><l:icon src="symbol-close-outline plugin-ionicons-api"/></span>
+    </template>
+  </l:hasPermission>
+</j:jelly>

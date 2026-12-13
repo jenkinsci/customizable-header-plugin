@@ -30,6 +30,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import jenkins.model.Jenkins;
+import net.sf.json.JSONArray;
+import net.sf.json.JSONObject;
 import org.kohsuke.stapler.HttpResponse;
 import org.kohsuke.stapler.HttpResponses;
 import org.kohsuke.stapler.QueryParameter;
@@ -201,6 +203,37 @@ public class HeaderRootAction implements UnprotectedRootAction {
     config.deleteSystemMessage(id);
   }
 
+
+  /**
+   * Returns the active system messages as JSON.
+   * Used by the javascript to render the system messages dialog and to check for new messages.
+   */
+  @GET
+  public void doSystemMessages(StaplerResponse2 rsp) throws IOException {
+    Jenkins.get().checkPermission(Jenkins.READ);
+    JSONArray messages = new JSONArray();
+    for (SystemMessage sm : CustomHeaderConfiguration.get().getSystemMessages()) {
+      if (sm.isExpired()) {
+        continue;
+      }
+      JSONObject msg = new JSONObject();
+      msg.put("uid", sm.getUid());
+      msg.put("level", sm.getLevel() != null ? sm.getLevel().name() : SystemMessage.SystemMessageColor.info.name());
+      msg.put("html", sm.getEscapedMessage());
+      msg.put("includeSymbol", sm.isIncludeSymbol());
+      msg.put("dismissible", Boolean.TRUE.equals(sm.getDismissible()));
+      msg.put("dismissed", sm.isDismissed());
+      msg.put("created", sm.getCreated());
+      msg.put("expireDate", sm.getExpireDate());
+      messages.add(msg);
+    }
+    JSONObject result = new JSONObject();
+    result.put("canDismissOnServer", User.current() != null);
+    result.put("messages", messages);
+    rsp.setContentType("application/json;charset=UTF-8");
+    rsp.setHeader("Cache-Control", "no-store");
+    rsp.getWriter().write(result.toString());
+  }
 
   @POST
   public void doDismissMessage(@QueryParameter String uid) throws IOException {

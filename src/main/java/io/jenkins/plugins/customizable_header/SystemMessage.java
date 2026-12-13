@@ -28,6 +28,9 @@ public class SystemMessage implements Describable<SystemMessage> {
   private LocalDateTime expireDate;
   private String uid;
   private boolean includeSymbol;
+  private Long created;
+  /** Set when {@link #readResolve()} had to initialize fields, so the owner knows it needs to save. */
+  private transient boolean needsSave;
 
   private Boolean dismissible = true;
 
@@ -39,6 +42,23 @@ public class SystemMessage implements Describable<SystemMessage> {
       uid = UUID.randomUUID().toString();
     }
     this.uid = uid;
+    this.created = System.currentTimeMillis();
+  }
+
+  /**
+   * The time when the message was initially created in milliseconds since the epoch.
+   *
+   * @return creation time
+   */
+  public Long getCreated() {
+    return created;
+  }
+
+  @DataBoundSetter
+  public void setCreated(Long created) {
+    if (created != null && created > 0) {
+      this.created = created;
+    }
   }
 
   public boolean isIncludeSymbol() {
@@ -127,7 +147,20 @@ public class SystemMessage implements Describable<SystemMessage> {
     if (dismissible == null) {
       dismissible = true;
     }
+    if (created == null) {
+      created = System.currentTimeMillis();
+      needsSave = true;
+    }
     return this;
+  }
+
+  /**
+   * Whether the message was migrated when loaded from disk and should be persisted.
+   *
+   * @return {@code true} if the message needs to be saved
+   */
+  boolean isNeedsSave() {
+    return needsSave;
   }
 
   public String getMessage() {
